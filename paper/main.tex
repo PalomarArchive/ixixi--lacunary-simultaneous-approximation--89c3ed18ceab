@@ -26,18 +26,18 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For a rational \(x>1\), let \(R_x(t)\) be the least positive integer \(q\)
-for which every \(qx^{-3^i}\), starting at \(i=0\), lies within \(\e^{-t}\)
-of an integer. We compute the limit of \(\log R_x(t)/t\) along every
-geometric sequence \(t=v3^j\log a\), where \(a\) is the numerator of \(x\)
-in lowest terms. As a function of \(\log v\), the limit is periodic with
-period \(\log 3\) and has one jump of size one per period. We determine
-its value at the jump and show that the full set of limit points as
-\(t\to\infty\) is an explicit interval \([\kappa,\kappa+1]\).
-The ordinary and uniform approximation exponents are the reciprocals of
-the two endpoints. The lower bound uses a single exchange of linear forms
-at the primes dividing \(a\). The Lean~4 formalization proves the results
-for \(g^i\) with every integer \(g\ge2\).
+For an integer \(g\ge2\) and a rational \(x>1\), let \(R_x(t)\) be
+the least positive integer \(q\) for which every \(qx^{-g^i}\), starting
+at \(i=0\), lies within \(\e^{-t}\) of an integer. We compute the limit
+of \(\log R_x(t)/t\) along every sequence \(t=vg^j\log a\), where \(v>0\)
+and \(a\) is the numerator of \(x\) in lowest terms. As a function of
+\(\log v\), the limit has period \(\log g\) and one jump of size one
+per period. The value at the jump is the smaller one. The full set of
+limit points as \(t\to\infty\) is an explicit interval
+\([\kappa,\kappa+1]\). The ordinary and uniform approximation exponents
+are the reciprocals of its endpoints. The lower bound uses a single
+exchange of linear forms at the primes dividing \(a\). The results are
+formalized in Lean~4.
 \end{abstract}
 
 \section{The return problem}
@@ -50,54 +50,57 @@ has only finitely many positive integer solutions \(n\) for each
 Every finite list has a common denominator. How large a multiplier
 is needed to approximate the entire sequence at once?
 
+Fix an integer \(g\ge2\) throughout and write \(c=g-1\).
 For \(q\in\N=\{1,2,\ldots\}\) and real \(t>0\) put
 \[
- E_x(q)=\sup_{i\ge0}\dist{qx^{-3^i}},\qquad
+ E_x(q)=\sup_{i\ge0}\dist{qx^{-g^i}},\qquad
  R_x(t)=\min\{q\in\N:E_x(q)\le\e^{-t}\},\qquad
  F_x(t)=\frac{\log R_x(t)}t .
 \]
-Once \(qx^{-3^i}<1/2\), the distances are positive and decrease to zero.
+Once \(qx^{-g^i}<1/2\), the distances are positive and decrease to zero.
 Thus \(E_x(q)\) is a positive maximum. Section~\ref{sec:phase} proves
 existence of the minimum at every precision.
 
-Put \(\sigma=\log x/\log a\) and \(s_j=(2j+3)/3^{j+1}\) for \(j\ge0\).
-Since \(s_j\) decreases strictly from one to zero, we can choose an integer
-\(L\ge0\) with \(s_{L+1}\le\sigma\le s_L\). Set
+The location of the jump depends on the base through \(\sigma=\log x/\log a\).
+Put \(s_j=(cj+g)/g^{j+1}\) for \(j\ge0\). Then \(s_0=1\),
+\(s_j-s_{j+1}=c^2(j+1)/g^{j+2}>0\), and \(s_j\to0\).
+Choose an integer \(L\ge0\) with \(s_{L+1}\le\sigma\le s_L\). Set
 \begin{equation}\label{eq:switch}
- \st=\frac{3^{L+1}\sigma-1}{L+1},\qquad
+ \st=\frac{g^{L+1}\sigma-1}{L+1},\qquad
  \kappa=L+\frac1{\st}.
 \end{equation}
-The inequalities defining \(L\) are equivalent to \(2/3\le\st\le2\).
-At a common endpoint \(\sigma=s_{L+1}\) the two formulas for \(\kappa\)
-agree, since \(L+3/2=(L+1)+1/2\). In fact, if \(b>1\) then \(\sigma\)
-is irrational, as otherwise \(b^m=a^n\) for some positive integers
-\(m,n\). Thus the only endpoint attained by a rational base is
-\(\sigma=s_0=1\), when \(b=1\), \(L=0\) and \(\st=2\).
+The inequalities defining \(L\) are equivalent to \(c/g\le\st\le c\).
 
 \begin{theorem}\label{thm:main}
-For every such \(x\), the set of limit points of \(F_x(t)\) as
-\(t\to\infty\) is \([\kappa,\kappa+1]\), and
-\[
- \liminf_{t\to\infty}F_x(t)=\kappa,\qquad
- \limsup_{t\to\infty}F_x(t)=\kappa+1 .
-\]
-For each fixed \(2/3<v\le2\) we have the more precise formula
+For every integer \(g\ge2\), rational \(x>1\) and fixed \(c/g<v\le c\),
 \begin{equation}\label{eq:phase}
- \lim_{j\to\infty} F_x(v3^j\log a)=
+ \lim_{j\to\infty} F_x(vg^j\log a)=
  \begin{cases}
  L+1/v, & v\le\st,\\
  L+1+1/v, & v>\st .
  \end{cases}
 \end{equation}
+The limit points of \(F_x(t)\) as \(t\to\infty\) form exactly the interval
+\([\kappa,\kappa+1]\), with
+\[
+ \liminf_{t\to\infty}F_x(t)=\kappa,\qquad
+ \limsup_{t\to\infty}F_x(t)=\kappa+1 .
+\]
 \end{theorem}
 
-Multiplying \(v\) by \(3\) shifts \(j\) by one. Thus \(2/3<v\le2\)
-represents a full period, with \(2/3\) assigned to the preceding scale
-as \(v=2\). For \(b>1\) the limit falls to \(\kappa\) at \(\st\), jumps
-to a right-hand limit of \(\kappa+1\), then falls to \(L+3/2\)
-(Figure~\ref{fig:phase}). For integer bases the jump occurs between
-scales, from \(1/2\) at \(v=2\) to a right-hand limit of \(3/2\)
-at \(v=2/3\). Formula~\eqref{eq:phase} is a pointwise limit in \(v\).
+At a common endpoint \(\sigma=s_{L+1}\) the two formulas for \(\kappa\)
+agree, since \(L+g/c=(L+1)+1/c\). In fact, if \(b>1\) then \(\sigma\)
+is irrational, as otherwise \(b^m=a^n\) for some positive integers
+\(m,n\). Thus the only endpoint attained by a rational base is
+\(\sigma=s_0=1\), when \(b=1\), \(L=0\) and \(\st=c\).
+
+Multiplying \(v\) by \(g\) shifts \(j\) by one. Thus \(c/g<v\le c\)
+represents a full period, and \(v=c/g\) has the value for \(v=c\) on
+the preceding scale. For \(b>1\) the limit decreases to \(\kappa\)
+at \(\st\), jumps to a right-hand limit of \(\kappa+1\), then decreases
+to \(L+g/c\). For integer bases the jump occurs between scales, from
+\(1/c\) at \(v=c\) to a right-hand limit of \(g/c\) at \(v=c/g\).
+Formula~\eqref{eq:phase} is a pointwise limit in \(v\).
 
 \begin{figure}[ht]
 \centering
@@ -122,7 +125,7 @@ at \(v=2/3\). Formula~\eqref{eq:phase} is a pointwise limit in \(v\).
   \draw[ink,thick,fill=white] (\vstar,{\kap+1}) circle (2.1pt);
   \fill[ink] (\vstar,\kap) circle (2.3pt) (2,2.5) circle (2.3pt);
 \end{tikzpicture}
-\caption{The fixed-phase limit \eqref{eq:phase} for \(x=3/2\).
+\caption{The fixed-phase limit \eqref{eq:phase} for \(g=3\) and \(x=3/2\).
 The filled point at \(\st\) gives the limit at the switch.
 The open point above it gives the right-hand limit.}
 \label{fig:phase}
@@ -138,15 +141,18 @@ The ordinary and uniform exponents satisfy
 In particular, \(\widehat\omega=\omega/(1+\omega)\).
 \end{corollary}
 
-For \(5/9\le\sigma\le1\) one has \(\omega=3\sigma-1\).
-At \(x=3/2\), \(3^7<(3/2)^{27}\) and \((3/2)^9<3^5\) give
-\(L=1\) and \(\kappa=1+2/(9\sigma-1)\). Integer bases give \(\kappa=1/2\).
+On the first band \((2g-1)/g^2\le\sigma\le1\) one has \(L=0\) and
+\(\omega=g\sigma-1\). In particular, integer bases give
+\(\omega=g-1\) and \(\widehat\omega=(g-1)/g\).
+For \(g=3\) and \(x=3/2\), the inequalities \(3^7<(3/2)^{27}\) and
+\((3/2)^9<3^5\) put \(\sigma\) between \(s_2=7/27\) and \(s_1=5/9\).
+Thus \(L=1\) and \(\kappa=1+2/(9\sigma-1)\), as in Figure~\ref{fig:phase}.
 
 \paragraph{The infinite-dimensional setting.}
 In \(c_0\) with the supremum norm, the finitely supported integer
 sequences form a cobounded lattice \(\Lambda\)
 \cite[Definition 1.7 and Example 1.11]{fsu}.
-For \(\xi=(x^{-3^i})_{i\ge0}\), coordinatewise rounding gives
+For \(\xi=(x^{-g^i})_{i\ge0}\), coordinatewise rounding gives
 \(\min_{p\in\Lambda}\|\xi-p/q\|_\infty=E_x(q)/q\).
 The standard height of \(p/q\) is its least denominator, which divides
 \(q\). Here \(\operatorname{codiam}(\Lambda)=1/2\), by rounding and
@@ -155,9 +161,9 @@ considering the vector \((1/2,0,\ldots)\). Thus the general bound
 on letting the auxiliary error tend to zero.
 
 \paragraph{One coordinate and several coordinates.}
-For \(M=3^j\) and \(2M\log a/3<t\le2M\log a\) with \(t>\log a\),
+For \(M=g^j\) and \(cM\log a/g<t\le cM\log a\) with \(t>\log a\),
 every return has the form \(q=a^M n\) (Lemma~\ref{lem:div}). The next \(r\)
-coordinates are \(nw_i\), where \(w_i=a^M x^{-M3^i}\), \(1\le i\le r\).
+coordinates are \(nw_i\), where \(w_i=a^M x^{-Mg^i}\), \(1\le i\le r\).
 For fixed \(r\) and \(\log q=O(M)\), Lemma~\ref{lem:finite} gives
 \(\log n\ge rt-o(M)\) if all \(r\) nearest integers are positive.
 For \(r=1\) this follows from Corvaja and Zannier
@@ -171,35 +177,36 @@ errors may vanish. The simultaneous bound lets us locate the first
 coordinate that can be rounded to zero and hence the jump in
 \eqref{eq:phase}.
 
-We use \(3^i\) throughout the proof. The argument for every integer
-\(g\ge2\) in place of \(3\) is given at the end of Section~\ref{sec:phase}.
-
 \section{An initial segment forced by divisibility}
 
-Write \(M=3^j\), \(A=a^M\), \(B=b^M\), \(X=x^M\), and \(H=\log A\).
+Write \(M=g^j\), \(A=a^M\), \(B=b^M\), \(X=x^M\), and \(H=\log A\).
 We will also use arbitrary positive integers \(M\) in Section~\ref{sec:finite}.
 
 \begin{lemma}\label{lem:div}
-If \(t>\log a\), \(2H/3<t\), and \(E_x(q)\le\e^{-t}\), then \(A\mid q\).
+If \(t>\log a\), \(cH/g<t\), and \(E_x(q)\le\e^{-t}\), then \(A\mid q\).
 Conversely \(A\mid q\) makes every coordinate through \(j\) integral.
 \end{lemma}
 \begin{proof}
 At \(i=0\) the coordinate is \(qb/a\). Its distance to the nearest
 integer is either zero or at least \(1/a\), so \(a\mid q\).
-Suppose \(m=3^i\le M\), \(i\ge1\), and \(a^{m/3}\mid q\).
-The denominator of \(q(b/a)^m\) divides \(a^{2m/3}\).
-Any nonzero distance is at least \(a^{-2m/3}>\e^{-t}\).
+Suppose \(m=g^i\le M\), \(i\ge1\), and \(a^{m/g}\mid q\).
+The denominator of \(q(b/a)^m\) divides \(a^{cm/g}\).
+Any nonzero distance is at least \(a^{-cm/g}>\e^{-t}\).
 Coprimality now gives \(a^m\mid q\). The converse follows immediately.
 \end{proof}
 
+For \(g=2\) the first scale \(j=0\) ends at \(t=\log a\),
+so the next proposition starts at \(j=1\) in this case.
+
 \begin{proposition}\label{prop:integer}
-If \(b=1\), \(t>\log a\), and \(2H/3<t\le2H\), then \(R_a(t)=A\).
+If \(b=1\), \(t>\log a\), and \(cH/g<t\le cH\), then \(R_a(t)=A\).
 \end{proposition}
 \begin{proof}
 Lemma~\ref{lem:div} gives the lower bound. For \(q=A\), the first
-coordinate after \(j\) equals \(a^{-2M}\le\e^{-t}\), and all later ones
+coordinate after \(j\) equals \(a^{-cM}\le\e^{-t}\), and all later ones
 are smaller. In particular, equality at the right endpoint belongs to
-the current step. Immediately after this endpoint the return is \(A^3\).
+the current step. For \(cH<t\le cgH\) the same argument at
+the next scale gives \(R_a(t)=A^g\).
 \end{proof}
 
 \section{The cost of positive nearest integers}\label{sec:finite}
@@ -209,19 +216,19 @@ Fix an integer \(r\ge0\) and \(C,\varepsilon>0\). For each positive
 integer \(M\) put \(A=a^M\), \(B=b^M\), \(X=x^M\) and \(H=M\log a\).
 For all sufficiently large \(M\), let \(q\in\N\) and \(t\in\mathbf R\) satisfy
 \[
- A\mid q,\qquad \log q\le C H,\qquad 0<t\le2H .
+ A\mid q,\qquad \log q\le C H,\qquad 0<t\le cH .
 \]
-If \(h_i\) is a positive nearest integer to \(q/X^{3^i}\) and
-\(\abs{q/X^{3^i}-h_i}\le\e^{-t}\) for every \(1\le i\le r\), then
+If \(h_i\) is a positive nearest integer to \(q/X^{g^i}\) and
+\(\abs{q/X^{g^i}-h_i}\le\e^{-t}\) for every \(1\le i\le r\), then
 \begin{equation}\label{eq:finite}
  H+rt\le\log q+\varepsilon H .
 \end{equation}
-The threshold may depend on \(a,b,r,C,\varepsilon\).
+The threshold may depend on \(g,a,b,r,C,\varepsilon\).
 \end{lemma}
 
 \begin{proof}
 For \(r=0\) use divisibility. Otherwise suppose there is a sequence of
-violations with \(M\to\infty\). Put \(\nu_i=3^i\), including \(\nu_0=1\),
+violations with \(M\to\infty\). Put \(\nu_i=g^i\), including \(\nu_0=1\),
 and form rational vectors
 \[
  z_0=q,\qquad z_i=h_i X^{\nu_i}\quad (1\le i\le r).
@@ -243,10 +250,10 @@ indices less than \(m\). Some coefficient, say that of \(z_i\), is nonzero.
 Replacing \(z_i\) by \(z_m\) therefore gives another basis. There are at most
 \(m\) omissions, and the last gap alone gives
 \begin{equation}\label{eq:exchange}
- \nu_m-\nu_i\ge 2\cdot3^{m-1}\ge2m\ge2(r+1-d).
+ \nu_m-\nu_i\ge c g^{m-1}\ge cm\ge c(r+1-d).
 \end{equation}
-With no omission take \(m=i=0\), so the same final bound holds with zero
-on both sides.
+Here \(g^{m-1}\ge2^{m-1}\ge m\) for \(m\ge1\). With no omission
+take \(m=i=0\), so the final bound holds with zero on both sides.
 
 Take \(S\) to consist of infinity and the primes dividing \(ab\), with
 \(\abs{p}_p=p^{-1}\). At infinity use \(z_0\) and \(z_k-z_0\) for
@@ -264,7 +271,7 @@ Indeed, \(\abs{z_k-z_0}\le X^{\nu_k}\e^{-t}\) for \(k>0\), and
 At the primes of \(a\), the initial factor of \(A^{-1}\) follows from
 \(A\mid q\) when the initial form is retained. If this form is exchanged,
 its weight \(1\) is replaced by \(\nu_m\). Thus by
-\eqref{eq:exchange} and \(t\le2H\),
+\eqref{eq:exchange} and \(t\le cH\),
 \begin{equation}\label{eq:product}
  P\le(q/A)\e^{-(d-1)t} A^{-(\nu_m-\nu_i)}
  \le(q/A)\e^{-rt}<\e^{-\varepsilon H}.
@@ -289,14 +296,14 @@ is bounded below by a fixed positive constant. This also contradicts
 \end{proof}
 
 \paragraph{The case \(r=1\) via Corvaja and Zannier.}
-Write \(q=An\) and \(w=A/X^3=(b^3/a^2)^M\). Along a sequence of
+Write \(q=An\) and \(w=A/X^g=(b^g/a^c)^M\). Along a sequence of
 counterexamples with \(M\to\infty\) we would have
-\(\log n+\varepsilon H<t\le2H\). Thus \(nw\) cannot be integral,
-since that would force \(a^{2M}\mid n\). For large \(M\), \(nw\) is
+\(\log n+\varepsilon H<t\le cH\). Thus \(nw\) cannot be integral,
+since that would force \(a^{cM}\mid n\). For large \(M\), \(nw\) is
 within \(\e^{-t}<1/4\) of a positive integer. Doubling ensures that
 \(2nw>1\) even if \(nw\) approaches \(1\) from below. Also \(2nw\)
 is nonintegral, so its trace, equal to \(2nw\), excludes the pseudo-Pisot case.
-The absolute Weil height \(H_{\rm W}(w)=\max(b^{3M},a^{2M})\)
+The absolute Weil height \(H_{\rm W}(w)=\max(b^{gM},a^{cM})\)
 satisfies \(\log H_{\rm W}(w)+\log(2n)=O(H)\). For a sufficiently
 small fixed \(\eta>0\) we therefore have, eventually,
 \[
@@ -304,26 +311,26 @@ small fixed \(\eta>0\) we therefore have, eventually,
  < H_{\rm W}(w)^{-\eta}(2n)^{-1-\eta}.
 \]
 This contradicts \cite[Main Theorem, (1.1)]{cz} with multiplier \(2n\),
-coefficient \(1\) and group generated by \(b^3/a^2\), since the \(w\)
+coefficient \(1\) and group generated by \(b^g/a^c\), since the \(w\)
 are distinct and have degree one.
 
 \section{The fixed-phase limit}\label{sec:phase}
 
-Return to \(M=3^j\). The intervals \(2H/3<u\le2H\) partition a real
+Return to \(M=g^j\). The intervals \(cH/g<u\le cH\) partition a real
 half-line. At scale \(H\), divisibility costs \(H\) in \(\log q\).
 Each additional positive nearest integer costs approximately \(u\).
 The next coordinate can be left to the decreasing tail as soon as
-\(q/X^{3^{r+1}}\le\e^{-u}\).
+\(q/X^{g^{r+1}}\le\e^{-u}\).
 
 \begin{lemma}\label{lem:upper}
 For an integer \(r\ge0\) and real \(u>0\) satisfying
 \begin{equation}\label{eq:tail}
- H+(r+1)u\le 3^{r+1}\sigma H ,
+ H+(r+1)u\le g^{r+1}\sigma H ,
 \end{equation}
 there exists \(q\ge1\) with \(E_x(q)\le\e^{-u}\) and \(\log q\le H+ru\).
 \end{lemma}
 \begin{proof}
-For \(r=0\) take \(n=1\). Otherwise let \(y=(A/X^{3^i})_{1\le i\le r}\).
+For \(r=0\) take \(n=1\). Otherwise let \(y=(A/X^{g^i})_{1\le i\le r}\).
 In the unit torus \((\mathbf R/\Z)^r\) consider the translates of
 \([0,\e^{-u})^r\) by \(ky\) for \(0\le k\le\lfloor\e^{ru}\rfloor\).
 Their total volume, counted with multiplicity, exceeds one. Two overlap,
@@ -336,10 +343,10 @@ All later coordinates are smaller.
 \end{proof}
 
 \begin{lemma}\label{lem:lower}
-Fix \(\delta>0\). For all sufficiently large \(u\) in \(2H/3\le u\le2H\),
+Fix \(\delta>0\). For all sufficiently large \(u\) in \(cH/g\le u\le cH\),
 let an integer \(0\le r\le L+1\) satisfy
 \begin{equation}\label{eq:prev}
- 3^{k+1}\sigma H\le H+(k+1)u\qquad (0\le k<r).
+ g^{k+1}\sigma H\le H+(k+1)u\qquad (0\le k<r).
 \end{equation}
 Then every \(q\) with \(E_x(q)\le\e^{-(1+\delta)u}\) satisfies
 \[
@@ -347,20 +354,20 @@ Then every \(q\) with \(E_x(q)\le\e^{-(1+\delta)u}\) satisfies
 \]
 \end{lemma}
 \begin{proof}
-Lemma~\ref{lem:div} gives \(A\mid q\) since \((1+\delta)u>2H/3\).
+Lemma~\ref{lem:div} gives \(A\mid q\) since \((1+\delta)u>cH/g\).
 For any \(k\le L+1\) for which the first \(k\) nearest integers after
 \(j\) are positive, Lemma~\ref{lem:finite} at precision \(u\) gives
 \begin{equation}\label{eq:induction}
- H+ku\le\log q+(\delta/3)H\le\log q+\tfrac12\delta u .
+ H+ku\le\log q+\frac{\delta c}{2g}H\le\log q+\tfrac12\delta u .
 \end{equation}
-Indeed if \(\log q>(1+2k)H\) this already holds, and otherwise we
-can use \(C=1+2k\). There are finitely many \(k\), and \(H\ge u/2\).
+Indeed if \(\log q>(1+ck)H\) this already holds, and otherwise we
+can use \(C=1+ck\). There are finitely many \(k\), and \(H\ge u/c\).
 This makes the threshold uniform over the required prefix lengths.
 
 Starting with \(k=0\), suppose \(k<r\) and the next nearest integer is zero.
 Then
 \[
- \log q+(1+\delta)u\le3^{k+1}\sigma H\le H+(k+1)u ,
+ \log q+(1+\delta)u\le g^{k+1}\sigma H\le H+(k+1)u ,
 \]
 contrary to \eqref{eq:induction}. A positive coordinate cannot have a
 negative nearest integer. Induction proves positivity through \(r\), and
@@ -370,11 +377,11 @@ negative nearest integer. Induction proves positivity through \(r\), and
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 For \(k<L\), the inequality \(\sigma\le s_L\le s_{k+1}\) implies
 \[
- 3^{k+1}\sigma H\le H+(k+1)2H/3\le H+(k+1)u.
+ g^{k+1}\sigma H\le H+(k+1)cH/g\le H+(k+1)u.
 \]
 For \(r=L+1\), \(\sigma\ge s_{L+1}\) gives
-\(3^{r+1}\sigma H\ge H+2(r+1)H\). For the remaining comparison use
-\(3^{L+1}\sigma H=H+(L+1)\st H\).
+\(g^{r+1}\sigma H\ge H+c(r+1)H\). For the remaining comparison use
+\(g^{L+1}\sigma H=H+(L+1)\st H\).
 
 With \(v=u/H\) we choose \(r\) in the two lemmas as follows.
 \[
@@ -386,7 +393,7 @@ With \(v=u/H\) we choose \(r\) in the two lemmas as follows.
 \]
 The upper bound gives a return at every sufficiently large precision, hence at
 every positive precision. The two costs divided by \(u\) are \(L+1/v\)
-on \([2/3,\st]\) and \(L+1+1/v\) on \([\st,2]\). Both lie in
+on \([c/g,\st]\) and \(L+1+1/v\) on \([\st,c]\). Both lie in
 \([\kappa,\kappa+1]\). For any fixed \(\delta>0\) and all large \(u\),
 \[
  \log R_x(u)\le(\kappa+1)u,\qquad
@@ -396,43 +403,23 @@ Dividing by the respective precisions and letting \(\delta\downarrow0\)
 bounds all limit points. In the middle column the lemmas apply at
 different precisions, so their costs can differ by \(u\).
 
-For the stronger assertion \eqref{eq:phase}, fix \(2/3<v\le2\),
+For the stronger assertion \eqref{eq:phase}, fix \(c/g<v\le c\),
 put \(t=vH\), and take \(r=L\) if \(v\le\st\), \(r=L+1\) otherwise.
 Use Lemma~\ref{lem:upper} with \(u=t\) and Lemma~\ref{lem:lower}
 with \(u=t/(1+\delta)\). For sufficiently small fixed \(\delta>0\),
-\(v/(1+\delta)>2/3\) and it lies on the same branch as \(v\).
-At \(v=\st>2/3\) the upper bound uses the middle column and the lower
+\(v/(1+\delta)>c/g\) and it lies on the same branch as \(v\).
+At \(v=\st>c/g\) the upper bound uses the middle column and the lower
 bound uses the left column. Hence for all large \(j\),
 \[
  \frac1v+\frac{r-\delta/2}{1+\delta}
  \ \le\ F_x(t)\ \le\ \frac1v+r .
 \]
 Let \(\delta\downarrow0\). The closure of the two ranges is
-\([\kappa,\kappa+1]\), since the outer values agree at \(L+3/2\)
+\([\kappa,\kappa+1]\), since the outer values agree at \(L+g/c\)
 when both branches occur. At either endpoint choice of \(\st\)
 the single branch has the same closure. A diagonal sequence realizes
 every point of this closure, proving all the assertions.
 \end{proof}
-
-\paragraph{Other geometric sequences of exponents.}
-For \(x^{-g^i}\) with any integer \(g\ge2\), write \(c=g-1\).
-The theorem and corollary hold with \(3^j\) replaced by \(g^j\) and
-\[
- s_j=\frac{cj+g}{g^{j+1}},\qquad
- \st=\frac{g^{L+1}\sigma-1}{L+1},\qquad
- \kappa=L+1/\st,\qquad c/g<v\le c .
-\]
-Here \(s_0=1\) and \(s_j-s_{j+1}=c^2(j+1)/g^{j+2}>0\), with \(s_j\to0\).
-Lemma~\ref{lem:div} still requires \(t>\log a\) at the first step.
-Thereafter the denominator divides \(a^{cm/g}\). At scale \(H=g^j\log a\)
-we use \(cH/g<t\le cH\). For \(g=2\) the first scale contains no
-\(t>\log a\), which leaves the limits unchanged.
-In Lemma~\ref{lem:finite}, for \(t\le cH\),
-one exchange still suffices since \(g^m-g^i\ge c g^{m-1}\ge cm\)
-for \(0\le i<m\). In Lemma~\ref{lem:lower} take \(C=1+ck\) and
-\(\varepsilon=\delta c/(2g)\), so \(\varepsilon H\le\delta u/2\).
-The table follows from \(g^{k+1}s_{k+1}=1+(k+1)c/g\) and
-\(g^{k+1}s_k=1+(k+1)c\). The branches fit because \(g/c=1+1/c\).
 
 \section{Inverting the first return}
 
@@ -450,21 +437,23 @@ For the uniform statement use the exact equivalence
  t\le-\log E_x^*(Q)\quad\Longleftrightarrow\quad R_x(t)\le Q .
 \]
 When \(0<\lambda<1/K\), eventually \(R_x(\lambda\log Q)\le Q\).
-For \(\lambda>1/K\) choose \(1/\lambda<c<K\), then arbitrarily large
-\(t\) with \(\log R_x(t)\ge ct\). Set \(Q=R_x(t)-1\).
+For \(\lambda>1/K\) choose \(1/\lambda<\beta<K\), then arbitrarily large
+\(t\) with \(\log R_x(t)\ge\beta t\). Set \(Q=R_x(t)-1\).
 Eventually \(Q>1\) and
-\(\log Q\ge ct-\log2\ge t/\lambda\). Hence
+\(\log Q\ge\beta t-\log2\ge t/\lambda\). Hence
 \(-\log E_x^*(Q)<t\le\lambda\log Q\), as required.
 \end{proof}
 
 \section{Scope of the formal verification}\label{sec:lean}
 
-The Lean~4 proofs cover every integer \(g\ge2\), including the extension in
-Section~\ref{sec:phase}. The statement \decl{ReturnCertificate.geometric\_powers}
-takes \(g,a,b\) as inputs and spells out both branches of \eqref{eq:phase}.
+The Lean~4 theorem \decl{ReturnCertificate.geometric\_powers}
+states Theorem~\ref{thm:main} and both limits in Corollary~\ref{cor:exponents}
+directly in terms of \(g,a,b\).
 In the namespace \decl{LacunaryReturn}, \decl{Base.returns} and \decl{returnTime\_le}
 establish attainment and minimality, respectively.
-Proposition~\ref{prop:integer} is \decl{integerReturnTime}.
+The declarations \decl{integerReturnTime} and \decl{integerNext} give
+Proposition~\ref{prop:integer} and the next step. The result \decl{firstBand}
+gives the first-band formula for \(\omega\).
 The theorem \decl{exactExponents} gives the lower and upper limits of
 \(F_x\) and the two exponent formulas in Corollary~\ref{cor:exponents}.
 The identity for \(\widehat\omega\) is \decl{exponentRelation}.
@@ -475,7 +464,8 @@ the liminf and limsup estimates and monotonicity of \(\log R_x\).
 The theorem \decl{clusterSequence} realizes each value by a sequence of
 real precisions tending to infinity.
 
-The proof of Lemma~\ref{lem:finite} in \decl{Base.prefixBound} uses
+The declaration \decl{Base.prefixNearest} states Lemma~\ref{lem:finite}.
+Its proof uses \decl{Base.prefixBound}, which employs
 an ultrafilter on the indices of the counterexamples. A fixed rational
 relation counts as a dependence if the set of indices where it holds
 belongs to the ultrafilter. The declarations \decl{select\_exchange}
@@ -486,7 +476,8 @@ library \cite{stephan}. If the indices for which the vector lies in a
 finite union of proper subspaces form a set in the ultrafilter, the same
 holds for one of those subspaces, contradicting independence.
 
-For the packing step in Lemma~\ref{lem:upper}, \decl{simultaneous\_real\_strict}
+Lemmas~\ref{lem:upper} and~\ref{lem:lower} correspond to \decl{Base.upperBound} and
+\decl{Base.lowerBound}. For the packing step, \decl{simultaneous\_real\_strict}
 uses a finite grid. For an integer
 \(K\ge1\) set \(N=\lceil K\e^u\rceil\). Then each multiple occupies \(K^r\) cells of
 the \(N^r\)-cell grid by shifting it independently by

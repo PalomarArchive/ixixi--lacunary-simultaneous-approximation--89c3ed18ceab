@@ -36,11 +36,11 @@ $$
 
 Equality belongs to the lower branch. The phase $c/g$ is represented by $c$ on the preceding scale. The limit is periodic in $\log v$ with period $\log g$.
 
-For $g=3$ and $x=2$ the return at $t=2\log 2$ is $2$. On $2\log 2<t\le6\log 2$ it is $8$. At $x=3/2$ one uses $L=1$. For $g=2$ and $x=2$, the first step above $\log 2$ has return $4$ through $2\log 2$.
+On the first band, $(2g-1)/g^2\le\sigma\le1$, the ordinary exponent is $g\sigma-1$. For $g=3$ and $x=2$ the return at $t=2\log 2$ is $2$. On $2\log 2<t\le6\log 2$ it is $8$. At $x=3/2$ one uses $L=1$. For $g=2$ and $x=2$, the first step above $\log 2$ has return $4$ through $2\log 2$.
 
 ## Statements and proof
 
-[ReturnReview/Solution.lean](ReturnReview/Solution.lean) states the results directly in terms of $g,a,b$. The inputs are $2\le g$, $0<b<a$ and coprimality of $a,b$. The library groups the ratio and its bound in `Growth`, and the reduced rational data in `Base`. For instance, `rate ⟨3, by decide⟩ x t` is the function in the first section of the paper. The table uses the namespace `LacunaryReturn` unless otherwise indicated.
+[ReturnReview/Solution.lean](ReturnReview/Solution.lean) states the results directly in terms of $g,a,b$. The inputs are $2\le g$, $0<b<a$ and coprimality of $a,b$. The library groups the ratio and its bound in `Growth`, and the reduced rational data in `Base`. The proof of Theorem 1.1 uses the full range of $g$ throughout. Figure 1 illustrates $g=3$ at $x=3/2$. The table uses the namespace `LacunaryReturn` unless otherwise indicated.
 
 | Declaration | Result |
 | --- | --- |
@@ -48,7 +48,7 @@ For $g=3$ and $x=2$ the return at $t=2\log 2$ is $2$. On $2\log 2<t\le6\log 2$ i
 | [ReturnCertificate.rational_powers](ReturnReview/Solution.lean) | Original comparison statement for $g=3$, obtained by specialization |
 | [exactExponents, gap_one and exponentRelation](LacunaryReturn/Main.lean) | Both pairs of limits, the unit gap and the identity between the exponents |
 | [fixedPhase](LacunaryReturn/Phase.lean) | Geometric subsequence limits, including the switching phase |
-| [fixedPhase_left, phasePeriodic, phaseJump and integerJump](LacunaryReturn/Endpoint.lean) | Endpoint convention, periodicity and right-hand limits |
+| [firstBand, fixedPhase_left, phasePeriodic, phaseJump and integerJump](LacunaryReturn/Endpoint.lean) | First-band formula, endpoint convention, periodicity and right-hand limits |
 | [latticeError and latticeCodiameter](LacunaryReturn/Lattice.lean) | The minimum over finitely supported integer sequences in $c_0$ and the covering radius $1/2$ |
 | [simultaneous_real_strict and Base.upper_exact](LacunaryReturn/Upper.lean) | A finite grid packing argument gives an upper bound without rounding the precision |
 | [clusterInterval and clusterSequence](LacunaryReturn/Cluster.lean) | Exact set of limit points and the existence of a sequence realizing each point |
