@@ -2,19 +2,19 @@
 
 [Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
-This Lean 4 project computes two simultaneous approximation exponents for **every rational base greater than one**. The general proof uses a formalized finite-place subspace theorem. There is also an elementary proof for integer bases.
+This Lean 4 project computes two simultaneous approximation exponents for **every rational base greater than one** and **every integer ratio $g\ge2$** between consecutive exponents. The general proof uses a formalized finite-place subspace theorem. There is also an elementary proof for integer bases.
 
-Write $x=a/b$ with coprime positive integers $a>b$. Let $\|y\|$ be the distance to the nearest integer. For positive integers $q$ and real $t>0$ define
+Fix $g\ge2$ and put $c=g-1$. Write $x=a/b$ with coprime positive integers $a>b$. Let $\|y\|$ be the distance to the nearest integer. For positive integers $q$ and real $t>0$ define
 
 $$
-E_x(q)=\sup_{i\ge 0}\|q/x^{3^i}\|,\qquad
+E_x(q)=\sup_{i\ge 0}\|q/x^{g^i}\|,\qquad
 R_x(t)=\min\{q\ge 1:E_x(q)\le e^{-t}\}.
 $$
 
-The first exponent is $3^0=1$. Put $\sigma=\log(x)/\log(a)$ and $s_j=(2j+3)/3^{j+1}$. Choose $L\ge0$ with $s_{L+1}\le\sigma\le s_L$ and set
+The first exponent is $g^0=1$. Put $\sigma=\log(x)/\log(a)$ and $s_j=(cj+g)/g^{j+1}$. Choose $L\ge0$ with $s_{L+1}\le\sigma\le s_L$ and set
 
 $$
-\kappa=L+\frac{L+1}{3^{L+1}\sigma-1}.
+\kappa=L+\frac{L+1}{g^{L+1}\sigma-1}.
 $$
 
 The set of limit points of $\log R_x(t)/t$ as $t\to\infty$ is **the entire interval** $[\kappa,\kappa+1]$. At a shared endpoint either choice of $L$ gives the same answer. The ordinary and uniform exponents are
@@ -24,7 +24,7 @@ $$
 \liminf_{Q\to\infty}\frac{-\log\min_{1\le q\le Q} E_x(q)}{\log Q}=\frac1{\kappa+1}.
 $$
 
-The ordinary exponent $\omega$ and the uniform exponent $\widehat\omega$ satisfy $\widehat\omega=\omega/(1+\omega)$. More precisely, set $v_*=(3^{L+1}\sigma-1)/(L+1)$ and fix $2/3<v\le2$. Along $t_j=v3^j\log a$ one has
+The ordinary exponent $\omega$ and the uniform exponent $\widehat\omega$ satisfy $\widehat\omega=\omega/(1+\omega)$. More precisely, set $v_*=(g^{L+1}\sigma-1)/(L+1)$ and fix $c/g<v\le c$. Along $t_j=vg^j\log a$ one has
 
 $$
 \lim_{j\to\infty}\frac{\log R_x(t_j)}{t_j}
@@ -34,24 +34,27 @@ $$
 \end{cases}
 $$
 
-Equality belongs to the lower branch. The phase $2/3$ is represented by $2$ on the preceding scale.
+Equality belongs to the lower branch. The phase $c/g$ is represented by $c$ on the preceding scale. The limit is periodic in $\log v$ with period $\log g$.
 
-For example, at $x=2$ the return at $t=2\log 2$ is $2$. On $2\log 2<t\le6\log 2$ it is $8$. At $x=3/2$ one uses $L=1$.
+For $g=3$ and $x=2$ the return at $t=2\log 2$ is $2$. On $2\log 2<t\le6\log 2$ it is $8$. At $x=3/2$ one uses $L=1$. For $g=2$ and $x=2$, the first step above $\log 2$ has return $4$ through $2\log 2$.
 
 ## Statements and proof
 
-[ReturnReview/Solution.lean](ReturnReview/Solution.lean) spells out the minimum, both slopes and both exponents directly in terms of $a,b$. The only input assumptions are positivity, order and coprimality. The table uses the namespace `LacunaryReturn` unless otherwise indicated.
+[ReturnReview/Solution.lean](ReturnReview/Solution.lean) states the results directly in terms of $g,a,b$. The inputs are $2\le g$, $0<b<a$ and coprimality of $a,b$. The library groups the ratio and its bound in `Growth`, and the reduced rational data in `Base`. For instance, `rate ⟨3, by decide⟩ x t` is the function in the first section of the paper. The table uses the namespace `LacunaryReturn` unless otherwise indicated.
 
 | Declaration | Result |
 | --- | --- |
-| [ReturnCertificate.rational_powers](ReturnReview/Solution.lean) | Least return, existence of a band and all four formulas for every valid band |
-| [exactExponents and gap_one](LacunaryReturn/Main.lean) | Both pairs of limits and a difference of one for any reduced base |
+| [ReturnCertificate.geometric_powers](ReturnReview/Solution.lean) | Least return, existence of a band, both slopes, both exponents, all limit points and both phase branches for every valid band |
+| [ReturnCertificate.rational_powers](ReturnReview/Solution.lean) | Original comparison statement for $g=3$, obtained by specialization |
+| [exactExponents, gap_one and exponentRelation](LacunaryReturn/Main.lean) | Both pairs of limits, the unit gap and the identity between the exponents |
 | [fixedPhase](LacunaryReturn/Phase.lean) | Geometric subsequence limits, including the switching phase |
-| [simultaneous_real and Base.upper_exact](LacunaryReturn/Upper.lean) | A finite grid packing argument gives an upper bound without rounding the precision |
-| [clusterInterval](LacunaryReturn/Cluster.lean) | Exact set of limit points, via monotonicity of the return time |
-| [integerReturnTime](LacunaryReturn/Divisor.lean) | Exact return $a^M$ for $M=3^j$ and $t>\log a$ with $2M\log a/3<t\le2M\log a$ |
-| [integerLimits](LacunaryReturn/Limits.lean) and [integerExponents](LacunaryReturn/Exponents.lean) | Slopes $1/2,3/2$ and exponents $2,2/3$ |
-| [Base.prefixBound](LacunaryReturn/Main.lean) | Lower bound for each fixed number of positive nearest integers |
+| [fixedPhase_left, phasePeriodic, phaseJump and integerJump](LacunaryReturn/Endpoint.lean) | Endpoint convention, periodicity and right-hand limits |
+| [latticeError and latticeCodiameter](LacunaryReturn/Lattice.lean) | The minimum over finitely supported integer sequences in $c_0$ and the covering radius $1/2$ |
+| [simultaneous_real_strict and Base.upper_exact](LacunaryReturn/Upper.lean) | A finite grid packing argument gives an upper bound without rounding the precision |
+| [clusterInterval and clusterSequence](LacunaryReturn/Cluster.lean) | Exact set of limit points and the existence of a sequence realizing each point |
+| [integerReturnTime](LacunaryReturn/Divisor.lean) | Exact return $a^M$ for $M=g^j$ and $t>\log a$ with $cM\log a/g<t\le cM\log a$ |
+| [integerLimits](LacunaryReturn/Limits.lean) and [integerExponents](LacunaryReturn/Exponents.lean) | Slopes $1/c,g/c$ and exponents $c,c/g$ |
+| [Base.prefixNearest, Base.upperBound and Base.lowerBound](LacunaryReturn/Main.lean) | Lemmas 3.1, 4.1 and 4.2, including a choice of either positive nearest integer at a tie |
 | [Base.coordinateSubspace](LacunaryReturn/Adelic.lean) | Discharges the subspace theorem input used by [Base.finiteEstimate](LacunaryReturn/Subspace.lean) |
 
 Divisibility forces an initial sequence of exact coordinates. A finite pigeonhole argument handles the next few coordinates, and a size bound controls the infinite tail. For the reverse inequality the proof selects independent coordinates in order. At primes dividing $a$, exchanging one of them for the largest omitted coordinate recovers all losses caused by dependent forms. See [Selection](LacunaryReturn/Selection.lean) and [Product](LacunaryReturn/Product.lean). The proof of the limits uses two slightly different real precisions to include all endpoints.
@@ -76,7 +79,7 @@ lake build ReturnReview.Challenge
 lake comparator
 ```
 
-The comparison uses bubblewrap on Linux. Its target is `ReturnCertificate.rational_powers`. The interval and fixed-phase assertions have separate theorems and axiom checks.
+The comparison uses bubblewrap on Linux. Its target is `ReturnCertificate.rational_powers`. The general statement `ReturnCertificate.geometric_powers` and the phase and interval theorems have separate axiom checks.
 
 ## Sources
 

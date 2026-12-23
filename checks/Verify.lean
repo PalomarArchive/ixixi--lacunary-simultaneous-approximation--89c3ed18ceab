@@ -5,6 +5,9 @@ import ReturnReview.Solution
 open LacunaryReturn
 set_option pp.funBinderTypes true
 
+#print Growth
+#print Growth.c
+#print Growth.lo
 #print Base
 #print Base.x
 #print coord
@@ -93,3 +96,67 @@ set_option pp.funBinderTypes true
 #print axioms simultaneous_exp_exact
 #print axioms Base.upper_exact
 #print axioms fixedPhase
+#check cut_diff
+#print axioms cut_diff
+#check cut_anti
+#print axioms cut_anti
+#check cut_zero
+#print axioms cut_zero
+#check band_iff
+#print axioms band_iff
+#check growth_gap
+#print axioms growth_gap
+#check Base.exact_prefix
+#print axioms Base.exact_prefix
+#check Base.upper_profile
+#print axioms Base.upper_profile
+#check Base.lower_profile
+#print axioms Base.lower_profile
+#check exponentRelation
+#print axioms exponentRelation
+#check ReturnCertificate.geometric_powers
+#print axioms ReturnCertificate.geometric_powers
+#check error_max
+#print axioms error_max
+#check Base.prefixNearest
+#print axioms Base.prefixNearest
+#check Base.upperBound
+#print axioms Base.upperBound
+#check Base.lowerBound
+#print axioms Base.lowerBound
+#check Base.sigma_irrational
+#print axioms Base.sigma_irrational
+#check Base.switch_interior
+#print axioms Base.switch_interior
+#check phase_shift
+#print axioms phase_shift
+#check fixedPhase_left
+#print axioms fixedPhase_left
+#check geometricLimit
+#print axioms geometricLimit
+#check phaseValue_limit
+#print axioms phaseValue_limit
+#check phasePeriodic
+#print axioms phasePeriodic
+#check phaseValue_eq
+#print axioms phaseValue_eq
+#check phaseJump
+#print axioms phaseJump
+#check integerJump
+#print axioms integerJump
+#check simultaneous_real_strict
+#print axioms simultaneous_real_strict
+#check latticeMin
+#print axioms latticeMin
+#check latticeError
+#print axioms latticeError
+#check latticeCodiameter
+#print axioms latticeCodiameter
+#check clusterSequence
+#print axioms clusterSequence
+#check firstBand
+#print axioms firstBand
+#check integerNext
+#print axioms integerNext
+#check leastDenominator
+#print axioms leastDenominator

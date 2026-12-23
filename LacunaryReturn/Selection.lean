@@ -62,13 +62,13 @@ private theorem greedy (F : Filter ℕ) (z : ℕ → ℕ → ℚ) (r : ℕ) :
       field_simp
 
 /-- A single exchanged coordinate suffices. The largest omitted index m
-accounts for every omission because the last gap is at least 2m. -/
-theorem select_exchange (F : Filter ℕ) [NeBot F] (z : ℕ → ℕ → ℚ) (r : ℕ)
+accounts for every omission because the last gap is at least (g-1)m. -/
+theorem select_exchange (G : Growth) (F : Filter ℕ) [NeBot F] (z : ℕ → ℕ → ℚ) (r : ℕ)
     (hz : ∀ n i, i ≤ r → z n i ≠ 0) :
     ∃ s ⊆ range (r+1), 0 ∈ s ∧ FreeOn F z s ∧
       ∃ (i m : ℕ) (c : ℕ → ℚ), i ∈ s ∧ m ≤ r ∧ c i ≠ 0 ∧
         (∀ᶠ n in F, form s c (z n) = z n m) ∧
-        (3:ℝ)^i + 2 * (r + 1 - (s.card : ℝ)) ≤ 3^m := by
+        (G.g:ℝ)^i + G.c * (r + 1 - (s.card : ℝ)) ≤ (G.g:ℝ)^m := by
   classical
   obtain ⟨s,hs,hf,hd⟩ := greedy F z (r+1)
   have rel : ∀ m ≤ r, m ∉ s → ∃ i ∈ s, i < m ∧ ∃ c, c i ≠ 0 ∧
@@ -105,10 +105,16 @@ theorem select_exchange (F : Filter ℕ) [NeBot F] (z : ℕ → ℕ → ℚ) (r 
     obtain ⟨l,hl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : m ≠ 0)
     rw [hl, pow_succ]
     rw [hl, Nat.cast_succ] at hcount
-    linarith [three_gap l, pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 3) (show i ≤ l by omega)]
+    have hpow : (l:ℝ) + 1 ≤ (G.g:ℝ)^l := by
+      linarith [growth_gap G l, le_mul_of_one_le_left (Nat.cast_nonneg l : (0:ℝ) ≤ l) G.c_ge]
+    have hdiff := mul_le_mul_of_nonneg_left
+      (show (r:ℝ) + 1 - s.card ≤ (G.g:ℝ)^l by linarith) G.c_pos.le
+    unfold Growth.c at *
+    linarith [pow_le_pow_right₀ G.gt_one.le (show i ≤ l by omega)]
   · rw [not_nonempty_iff_eq_empty.mp hd, card_empty, zero_add] at hc
     refine ⟨0,0,fun i => if i = 0 then 1 else 0, h0, by omega, by simp, ?_, ?_⟩
     · exact Eventually.of_forall fun n => by simp [form, ite_mul, h0]
-    · simp [hc]
+    · have hcard : (s.card:ℝ) = r+1 := by exact_mod_cast hc
+      simp [hcard]
 
 end LacunaryReturn

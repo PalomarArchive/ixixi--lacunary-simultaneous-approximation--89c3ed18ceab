@@ -36,8 +36,8 @@ its value at the jump and show that the full set of limit points as
 \(t\to\infty\) is an explicit interval \([\kappa,\kappa+1]\).
 The ordinary and uniform approximation exponents are the reciprocals of
 the two endpoints. The lower bound uses a single exchange of linear forms
-at the primes dividing \(a\). We formalize the results for \(3^i\) in
-Lean~4 and give a proof on paper for \(g^i\) with any integer \(g\ge2\).
+at the primes dividing \(a\). The Lean~4 formalization proves the results
+for \(g^i\) with every integer \(g\ge2\).
 \end{abstract}
 
 \section{The return problem}
@@ -459,17 +459,21 @@ Eventually \(Q>1\) and
 
 \section{Scope of the formal verification}\label{sec:lean}
 
-The Lean~4 formalization treats \(g=3\). In the namespace
-\decl{LacunaryReturn}, \decl{Base.returns} and \decl{returnTime\_le}
+The Lean~4 proofs cover every integer \(g\ge2\), including the extension in
+Section~\ref{sec:phase}. The statement \decl{ReturnCertificate.geometric\_powers}
+takes \(g,a,b\) as inputs and spells out both branches of \eqref{eq:phase}.
+In the namespace \decl{LacunaryReturn}, \decl{Base.returns} and \decl{returnTime\_le}
 establish attainment and minimality, respectively.
 Proposition~\ref{prop:integer} is \decl{integerReturnTime}.
 The theorem \decl{exactExponents} gives the lower and upper limits of
 \(F_x\) and the two exponent formulas in Corollary~\ref{cor:exponents}.
-The relation between \(\omega\) and \(\widehat\omega\) follows by algebra.
-The theorem \decl{fixedPhase} proves \eqref{eq:phase}. The separate proof
-of the interval of limit points in \decl{clusterInterval} uses the
-estimates for the liminf and limsup of \(F_x\) together with the
-monotonicity of \(\log R_x\).
+The identity for \(\widehat\omega\) is \decl{exponentRelation}.
+The theorem \decl{fixedPhase} proves \eqref{eq:phase}, and
+\decl{phasePeriodic}, \decl{phaseJump} and \decl{integerJump} describe the
+period and the jump. The independent proof of \decl{clusterInterval} uses
+the liminf and limsup estimates and monotonicity of \(\log R_x\).
+The theorem \decl{clusterSequence} realizes each value by a sequence of
+real precisions tending to infinity.
 
 The proof of Lemma~\ref{lem:finite} in \decl{Base.prefixBound} uses
 an ultrafilter on the indices of the counterexamples. A fixed rational
@@ -482,19 +486,19 @@ library \cite{stephan}. If the indices for which the vector lies in a
 finite union of proper subspaces form a set in the ultrafilter, the same
 holds for one of those subspaces, contradicting independence.
 
-For the packing step in Lemma~\ref{lem:upper}, \decl{simultaneous\_real}
+For the packing step in Lemma~\ref{lem:upper}, \decl{simultaneous\_real\_strict}
 uses a finite grid. For an integer
 \(K\ge1\) set \(N=\lceil K\e^u\rceil\). Then each multiple occupies \(K^r\) cells of
 the \(N^r\)-cell grid by shifting it independently by
 \(0,1/N,\ldots,(K-1)/N\) in each coordinate. For large \(K\),
 \((N/K)^r<\lfloor\e^{ru}\rfloor+1\), so two different indices yield
 points in the same cell. Their positive difference \(n\) satisfies
-\(\dist{ny_i}\le 1/N+(K-1)/N=K/N\le\e^{-u}\), which suffices for a return.
+\(\dist{ny_i}<1/N+(K-1)/N=K/N\le\e^{-u}\), which suffices for a return.
 
 The code uses Lean \decl{4.35.0-rc3} and \href{https://github.com/leanprover-community/mathlib4/tree/5e0c4e5239cb0a2d86d68a884bf52cfd963fce22}{mathlib \decl{5e0c4e5}}.
-The proofs and build instructions are in commit \decl{7a06ba8} of the repository\par\nopagebreak
+The proofs and build instructions are in the repository\par\nopagebreak
 \noindent
-\href{https://github.com/ixixi/lacunary-simultaneous-approximation/tree/7a06ba8d2ace611dc464533a279af47caa0d4d54}{\nolinkurl{github.com/ixixi/lacunary-simultaneous-approximation}}.
+\href{https://github.com/ixixi/lacunary-simultaneous-approximation}{\nolinkurl{github.com/ixixi/lacunary-simultaneous-approximation}}.
 
 \paragraph{Use of AI.}
 OpenAI Codex developed the argument from a supplied proof proposal,

@@ -37,43 +37,93 @@ theorem dvd_of_nearest_lt {m n : ℕ} (hn : 0 < n)
   have := Nat.mod_lt m hn
   exact Nat.dvd_of_mod_eq_zero (by omega)
 
-def coord (x : ℝ) (q i : ℕ) : ℝ := q / x ^ (3 ^ i)
+/-- Integral common ratio of the exponents, including the binary case. -/
+structure Growth where
+  g : ℕ
+  hg : 2 ≤ g
 
-def error (x : ℝ) (q : ℕ) : ℝ := ⨆ i : ℕ, nearest (coord x q i)
+namespace Growth
+variable (G : Growth)
+
+def c : ℝ := G.g - (1 : ℝ)
+
+def lo : ℝ := G.c / G.g
+
+theorem g_pos : 0 < G.g := lt_of_lt_of_le (by decide) G.hg
+
+theorem gt_one : 1 < (G.g : ℝ) := by exact_mod_cast G.hg
+
+theorem pos : 0 < (G.g : ℝ) := by exact_mod_cast G.g_pos
+
+theorem c_ge : 1 ≤ G.c := by
+  have h : (2:ℝ) ≤ G.g := by exact_mod_cast G.hg
+  unfold c
+  linarith
+
+theorem c_pos : 0 < G.c := zero_lt_one.trans_le G.c_ge
+
+theorem lo_pos : 0 < G.lo := div_pos G.c_pos G.pos
+
+theorem lo_lt : G.lo < G.c := div_lt_self G.c_pos G.gt_one
+
+theorem lo_mul : G.lo * G.g = G.c := div_mul_cancel₀ _ G.pos.ne'
+
+theorem lo_iff {H u : ℝ} : G.lo * H ≤ u ↔ G.c * H ≤ (G.g:ℝ) * u := by
+  rw [lo, div_mul_eq_mul_div, div_le_iff₀' G.pos]
+
+theorem left_pos {H u : ℝ} (hH : 0 < H) (h : G.c * H ≤ (G.g:ℝ) * u) : 0 < u :=
+  (mul_pos G.lo_pos hH).trans_le (G.lo_iff.mpr h)
+
+theorem inv_lo : 1 / G.lo = 1 + 1 / G.c := by
+  have h := G.c_pos
+  rw [lo, div_div_eq_mul_div, one_mul, div_eq_iff h.ne', add_mul, one_mul,
+    one_div_mul_cancel h.ne', c]
+  ring
+
+end Growth
+
+variable (G : Growth)
+
+def coord (x : ℝ) (q i : ℕ) : ℝ := q / x ^ (G.g ^ i)
+
+def error (x : ℝ) (q : ℕ) : ℝ := ⨆ i : ℕ, nearest (coord G x q i)
 
 def Returns (x t : ℝ) (q : ℕ) : Prop :=
-  0 < q ∧ ∀ i : ℕ, nearest (coord x q i) ≤ exp (-t)
+  0 < q ∧ ∀ i : ℕ, nearest (coord G x q i) ≤ exp (-t)
 
+variable {G} in
 theorem returns_iff {x t : ℝ} {q : ℕ} :
-    Returns x t q ↔ 0 < q ∧ error x q ≤ exp (-t) := by
-  have bounded : BddAbove (Set.range fun i => nearest (coord x q i)) :=
+    Returns G x t q ↔ 0 < q ∧ error G x q ≤ exp (-t) := by
+  have bounded : BddAbove (Set.range fun i => nearest (coord G x q i)) :=
     ⟨1 / 2, by rintro _ ⟨i, rfl⟩; exact (nearest_bounds _).2⟩
   exact and_congr_right' ⟨fun h => ciSup_le h, fun h i => (le_ciSup bounded i).trans h⟩
 
 /-- We prove nonemptiness on the whole domain x > 1 before using minimality. -/
-def returnTime (x t : ℝ) : ℕ := sInf {q | Returns x t q}
+def returnTime (x t : ℝ) : ℕ := sInf {q | Returns G x t q}
 
-theorem returnTime_le {x t : ℝ} {q : ℕ} (h : Returns x t q) : returnTime x t ≤ q :=
+variable {G} in
+theorem returnTime_le {x t : ℝ} {q : ℕ} (h : Returns G x t q) : returnTime G x t ≤ q :=
   Nat.sInf_le h
 
-theorem returns_min {x t : ℝ} {q : ℕ} (h : Returns x t q) : Returns x t (returnTime x t) :=
-  Nat.sInf_mem (s := {n | Returns x t n}) ⟨q, h⟩
+variable {G} in
+theorem returns_min {x t : ℝ} {q : ℕ} (h : Returns G x t q) : Returns G x t (returnTime G x t) :=
+  Nat.sInf_mem (s := {n | Returns G x t n}) ⟨q, h⟩
 
-def scale (a j : ℕ) : ℝ := 3 ^ j * log a
+def scale (a j : ℕ) : ℝ := (G.g:ℝ) ^ j * log a
 
-theorem scale_pos {a : ℕ} (ha : 1 < a) (j : ℕ) : 0 < scale a j :=
-  mul_pos (by positivity) (log_pos (by exact_mod_cast ha))
+theorem scale_pos {a : ℕ} (ha : 1 < a) (j : ℕ) : 0 < scale G a j :=
+  mul_pos (pow_pos G.pos _) (log_pos (by exact_mod_cast ha))
 
-theorem log_power (a j : ℕ) : log ((a ^ (3 ^ j) : ℕ) : ℝ) = scale a j := by
+theorem log_power (a j : ℕ) : log ((a ^ (G.g ^ j) : ℕ) : ℝ) = scale G a j := by
   simp [scale, log_pow]
 
-theorem scale_succ (a j : ℕ) : scale a (j + 1) = 3 * scale a j := by
+theorem scale_succ (a j : ℕ) : scale G a (j + 1) = (G.g:ℝ) * scale G a j := by
   unfold scale
   rw [pow_succ]
   ring
 
 theorem coord_tail {x t : ℝ} {q i : ℕ} (hx : 1 < x) (hq : 0 < q) :
-    coord x q i ≤ exp (-t) ↔ log q + t ≤ 3 ^ i * log x := by
+    coord G x q i ≤ exp (-t) ↔ log q + t ≤ (G.g:ℝ) ^ i * log x := by
   have hx' : 0 < x := by linarith
   rw [coord, ← log_le_iff_le_exp (by positivity), log_div (by positivity) (by positivity),
     log_pow]
