@@ -85,3 +85,11 @@ set_option pp.funBinderTypes true
 
 #check clusterInterval
 #print axioms clusterInterval
+
+#check simultaneous_real
+#check Base.upper_exact
+#check fixedPhase
+#print axioms simultaneous_real
+#print axioms simultaneous_exp_exact
+#print axioms Base.upper_exact
+#print axioms fixedPhase

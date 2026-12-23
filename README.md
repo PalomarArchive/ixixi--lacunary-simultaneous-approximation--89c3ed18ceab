@@ -22,6 +22,18 @@ $$
 \liminf_{Q\to\infty}\frac{-\log\min_{1\le q\le Q} E_x(q)}{\log Q}=\frac1{\kappa+1}.
 $$
 
+The ordinary exponent $\omega$ and the uniform exponent $\widehat\omega$ satisfy $\widehat\omega=\omega/(1+\omega)$. More precisely, set $v_*=(3^{L+1}\sigma-1)/(L+1)$ and fix $2/3<v\le2$. Along $t_j=v3^j\log a$ one has
+
+$$
+\lim_{j\to\infty}\frac{\log R_x(t_j)}{t_j}
+=\begin{cases}
+ L+1/v & v\le v_* ,\\
+ L+1+1/v & v>v_* .
+\end{cases}
+$$
+
+Equality belongs to the lower branch. The phase $2/3$ is represented by $2$ on the preceding scale.
+
 For example, at $x=2$ the return at $t=2\log 2$ is $2$. On $2\log 2<t\le6\log 2$ it is $8$. At $x=3/2$ one uses $L=1$.
 
 ## Statements and proof
@@ -32,6 +44,8 @@ For example, at $x=2$ the return at $t=2\log 2$ is $2$. On $2\log 2<t\le6\log 2$
 | --- | --- |
 | [ReturnCertificate.rational_powers](ReturnReview/Solution.lean) | Least return, existence of a band and all four formulas for every valid band |
 | [exactExponents and gap_one](LacunaryReturn/Main.lean) | Both pairs of limits and a difference of one for any reduced base |
+| [fixedPhase](LacunaryReturn/Phase.lean) | Geometric subsequence limits, including the switching phase |
+| [simultaneous_real and Base.upper_exact](LacunaryReturn/Upper.lean) | A finite grid packing argument gives an upper bound without rounding the precision |
 | [clusterInterval](LacunaryReturn/Cluster.lean) | Exact set of limit points, via monotonicity of the return time |
 | [integerReturnTime](LacunaryReturn/Divisor.lean) | Exact return $a^M$ for $M=3^j$ and $t>\log a$ with $2M\log a/3<t\le2M\log a$ |
 | [integerLimits](LacunaryReturn/Limits.lean) and [integerExponents](LacunaryReturn/Exponents.lean) | Slopes $1/2,3/2$ and exponents $2,2/3$ |
@@ -60,7 +74,7 @@ lake build ReturnReview.Challenge
 lake comparator
 ```
 
-The comparison uses bubblewrap on Linux. Its target is `ReturnCertificate.rational_powers`. The interval assertion has its own theorem and axiom check.
+The comparison uses bubblewrap on Linux. Its target is `ReturnCertificate.rational_powers`. The interval and fixed-phase assertions have separate theorems and axiom checks.
 
 ## Sources
 
