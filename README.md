@@ -1,5 +1,7 @@
 # Return times for lacunary sequences of rational powers
 
+[Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+
 This Lean 4 project computes two simultaneous approximation exponents for **every rational base greater than one**. The general proof uses a formalized finite-place subspace theorem. There is also an elementary proof for integer bases.
 
 Write $x=a/b$ with coprime positive integers $a>b$. Let $\|y\|$ be the distance to the nearest integer. For positive integers $q$ and real $t>0$ define
