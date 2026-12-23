@@ -1,0 +1,18 @@
+name = "lacunary-simultaneous-approximation"
+version = "0.1.0"
+defaultTargets = ["LacunaryReturn"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "SubspaceTheorems"
+git = "https://github.com/rwst/Subspace-Theorems"
+rev = "e345643c2531c6902c38d316c3490f5b55b182cc"
+
+[[lean_lib]]
+name = "LacunaryReturn"
+
+[[lean_lib]]
+name = "ReturnReview"
+roots = ["ReturnReview.Challenge", "ReturnReview.Solution"]
