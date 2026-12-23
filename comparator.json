@@ -1,6 +1,12 @@
 {
   "challenge_module": "ReturnReview.Challenge",
   "solution_module": "ReturnReview.Solution",
-  "theorem_names": ["ReturnCertificate.rational_powers"],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "theorem_names": [
+    "ReturnCertificate.geometric_powers"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

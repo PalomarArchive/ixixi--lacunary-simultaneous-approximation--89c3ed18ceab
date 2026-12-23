@@ -38,6 +38,9 @@ limit points as \(t\to\infty\) is an explicit interval
 are the reciprocals of its endpoints. The lower bound uses a single
 exchange of linear forms at the primes dividing \(a\). The results are
 formalized in Lean~4.
+\par\smallskip
+{\footnotesize\noindent\textit{2020 Mathematics Subject Classification.} 11J13, 11J87.\par
+\noindent\textit{Keywords.} Simultaneous approximation, lacunary sequences, return times.\par}
 \end{abstract}
 
 \section{The return problem}
@@ -451,7 +454,9 @@ Eventually \(Q>1\) and
 
 The Lean~4 theorem \decl{ReturnCertificate.geometric\_powers}
 states Theorem~\ref{thm:main} and both limits in Corollary~\ref{cor:exponents}
-directly in terms of \(g,a,b\).
+directly in terms of \(g,a,b\). The statement in
+\decl{ReturnReview/Challenge.lean} covers every integer \(g\ge2\),
+including the switching phase.
 In the namespace \decl{LacunaryReturn}, \decl{Base.returns} and \decl{returnTime\_le}
 establish attainment and minimality, respectively.
 The declarations \decl{integerReturnTime} and \decl{integerNext} give
@@ -526,6 +531,7 @@ algebraic numbers}, Mathematika \textbf{68} (2022), 1153--1175.
 \bibitem{mahler}
 K.~Mahler, \href{https://carmamaths.org/resources/mahler/docs/135.pdf}{\emph{On the fractional parts of the powers of a rational number (II)}},
 Mathematika \textbf{4} (1957), 122--124.
+\href{https://doi.org/10.1112/S0025579300001170}{doi:10.1112/S0025579300001170}.
 \bibitem{stephan}
 R.~Stephan, \emph{Subspace Theorems}, Lean~4 library,
 \href{https://github.com/rwst/Subspace-Theorems/blob/e345643c2531c6902c38d316c3490f5b55b182cc/DiophantineApproximation/SubspaceAffine.lean}{commit \texttt{e345643}, \texttt{SubspaceAffine.lean}},

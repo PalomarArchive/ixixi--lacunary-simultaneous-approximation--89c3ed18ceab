@@ -45,7 +45,7 @@ On the first band, $(2g-1)/g^2\le\sigma\le1$, the ordinary exponent is $g\sigma-
 | Declaration | Result |
 | --- | --- |
 | [ReturnCertificate.geometric_powers](ReturnReview/Solution.lean) | Least return, existence of a band, both slopes, both exponents, all limit points and both phase branches for every valid band |
-| [ReturnCertificate.rational_powers](ReturnReview/Solution.lean) | Original comparison statement for $g=3$, obtained by specialization |
+| [ReturnCertificate.rational_powers](ReturnReview/Solution.lean) | Specialization to $g=3$ |
 | [exactExponents, gap_one and exponentRelation](LacunaryReturn/Main.lean) | Both pairs of limits, the unit gap and the identity between the exponents |
 | [fixedPhase](LacunaryReturn/Phase.lean) | Geometric subsequence limits, including the switching phase |
 | [firstBand, fixedPhase_left, phasePeriodic, phaseJump and integerJump](LacunaryReturn/Endpoint.lean) | First-band formula, endpoint convention, periodicity and right-hand limits |
@@ -75,11 +75,11 @@ lake env lean checks/Verify.lean
 The last command prints the definitions, theorem types and axioms. The expected axioms are `propext`, `Classical.choice` and `Quot.sound`. The main library and solution contain no proof placeholders. The optional comparison uses the separate [Challenge](ReturnReview/Challenge.lean), which imports only mathlib and intentionally leaves its proof blank with one `sorry`. The solution is independent of this file.
 
 ```bash
-lake build ReturnReview.Challenge
+lake build ReturnReview.Challenge ReturnReview.Solution
 lake comparator
 ```
 
-The comparison uses bubblewrap on Linux. Its target is `ReturnCertificate.rational_powers`. The general statement `ReturnCertificate.geometric_powers` and the phase and interval theorems have separate axiom checks.
+The [Comparator configuration](comparator.json) targets `ReturnCertificate.geometric_powers` for every integer $g\ge2$. It includes the least return, both exponents, the full cluster interval and the two phase limits with equality on the lower branch. The comparison uses bubblewrap on Linux.
 
 ## Sources
 
