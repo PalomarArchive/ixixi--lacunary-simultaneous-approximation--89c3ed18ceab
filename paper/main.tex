@@ -127,7 +127,9 @@ Formula~\eqref{eq:phase} is a pointwise limit in \(v\).
 \end{tikzpicture}
 \caption{The fixed-phase limit \eqref{eq:phase} for \(g=3\) and \(x=3/2\).
 The filled point at \(\st\) gives the limit at the switch.
-The open point above it gives the right-hand limit.}
+The open point above it gives the right-hand limit. The open left
+endpoint marks the choice of representative interval. The limit at
+\(v=2/3\) equals that at \(v=2\).}
 \label{fig:phase}
 \end{figure}
 
@@ -343,8 +345,8 @@ All later coordinates are smaller.
 \end{proof}
 
 \begin{lemma}\label{lem:lower}
-Fix \(\delta>0\). For all sufficiently large \(u\) in \(cH/g\le u\le cH\),
-let an integer \(0\le r\le L+1\) satisfy
+Fix \(\delta>0\) and an integer \(R\ge0\). For all sufficiently large \(u\) in \(cH/g\le u\le cH\),
+let an integer \(0\le r\le R\) satisfy
 \begin{equation}\label{eq:prev}
  g^{k+1}\sigma H\le H+(k+1)u\qquad (0\le k<r).
 \end{equation}
@@ -355,7 +357,7 @@ Then every \(q\) with \(E_x(q)\le\e^{-(1+\delta)u}\) satisfies
 \end{lemma}
 \begin{proof}
 Lemma~\ref{lem:div} gives \(A\mid q\) since \((1+\delta)u>cH/g\).
-For any \(k\le L+1\) for which the first \(k\) nearest integers after
+For any \(k\le R\) for which the first \(k\) nearest integers after
 \(j\) are positive, Lemma~\ref{lem:finite} at precision \(u\) gives
 \begin{equation}\label{eq:induction}
  H+ku\le\log q+\frac{\delta c}{2g}H\le\log q+\tfrac12\delta u .
@@ -383,7 +385,8 @@ For \(r=L+1\), \(\sigma\ge s_{L+1}\) gives
 \(g^{r+1}\sigma H\ge H+c(r+1)H\). For the remaining comparison use
 \(g^{L+1}\sigma H=H+(L+1)\st H\).
 
-With \(v=u/H\) we choose \(r\) in the two lemmas as follows.
+Take \(R=L+1\) in Lemma~\ref{lem:lower}. With \(v=u/H\), choose
+\(r\) in the two lemmas as follows.
 \[
 \begin{array}{c|ccc}
  &v<\st&v=\st&v>\st\\ \hline
