@@ -86,3 +86,7 @@ The [Comparator configuration](comparator.json) targets `ReturnCertificate.geome
 The mathematical argument uses Schlickewei's theorem in the form of [Bilu, Theorem 2.3′](https://arxiv.org/pdf/0907.2098v1#page=5). The Lean proof applies [the affine theorem for S-integral points](https://github.com/rwst/Subspace-Theorems/blob/e345643c2531c6902c38d316c3490f5b55b182cc/DiophantineApproximation/SubspaceAffine.lean) over the rationals. That library also supplies the rational place, height and linear form lemmas. For the infinite-dimensional lattice setting see [Fishman, Simmons and Urbański, Example 1.11](https://arxiv.org/pdf/1302.2275v5#page=4).
 
 OpenAI Codex developed the Lean proofs from a supplied research proposal. No claim of priority or independent human peer review is made.
+
+## Publication and license
+
+The [paper](https://doi.org/10.5281/zenodo.25584560) and its TeX source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original code in this repository is licensed under [Apache-2.0](LICENSE). Dependencies retain their own licenses.
